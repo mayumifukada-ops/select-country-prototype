@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nofence — Select country</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-green': '#396317',
+                        'brand-green-dark': '#0F4030',
+                        'accent-green': '#5FA526',
+                        'accent-green-dark': '#4C841E',
+                        'tint-green': '#EFF6E9',
+                        'ink': '#212722',
+                        'muted': '#717680',
+                        'muted-2': '#94979C',
+                        'border-soft': '#CECFD2',
+                        'border-line': '#D5D7DA',
+                        'footer-dark': '#0C0E12',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-white text-ink">
+
+    <!-- Header -->
+    <header class="border-b border-border-line" x-data="{ menuOpen: false }">
+        <div class="max-w-[1280px] mx-auto px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-10">
+                <!-- Hamburger (mobile + tablet) -->
+                <button @click="menuOpen = true" aria-label="Open menu"
+                        class="xl:hidden flex items-center justify-center w-10 h-10 -ml-2 rounded hover:bg-gray-50 transition-colors">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ink"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                        <path d="M8 24 L20 4 L24 8 L12 28 Z" fill="#396317"/>
+                        <circle cx="22" cy="6" r="2" fill="#5FA526"/>
+                    </svg>
+                    <span class="text-lg font-semibold text-brand-green-dark">Nofence</span>
+                </a>
+                <!-- Nav (desktop only) -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-ink">
+                    <a href="#" class="flex items-center gap-1 hover:text-brand-green">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+                    <a href="#" class="flex items-center gap-1 hover:text-brand-green">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+                    <a href="#" class="hover:text-brand-green">Pricing</a>
+                    <a href="#" class="flex items-center gap-1 hover:text-brand-green">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+                    <a href="#" class="hover:text-brand-green">About</a>
+                </nav>
+            </div>
+            <!-- Header actions -->
+            <div class="flex items-center gap-3">
+                <button class="px-4 py-2 text-sm font-semibold text-ink border border-border-soft rounded-md hover:bg-gray-50">Talk to sales</button>
+                <button class="px-4 py-2 text-sm font-semibold text-white bg-accent-green rounded-md hover:bg-accent-green-dark">Start building your set up</button>
+            </div>
+        </div>
+
+        <!-- Slide-in mobile/tablet nav -->
+        <div x-show="menuOpen" x-cloak class="xl:hidden fixed inset-0 z-50" @keydown.escape.window="menuOpen = false">
+            <!-- Backdrop -->
+            <div x-show="menuOpen" @click="menuOpen = false"
+                 x-transition:enter="transition-opacity duration-200"
+                 x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition-opacity duration-200"
+                 x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                 class="absolute inset-0 bg-black/40"></div>
+            <!-- Panel -->
+            <aside x-show="menuOpen"
+                   x-transition:enter="transition-transform duration-300 ease-out"
+                   x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
+                   x-transition:leave="transition-transform duration-200 ease-in"
+                   x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
+                   class="relative w-80 max-w-[85vw] h-full bg-white shadow-xl flex flex-col">
+                <div class="flex items-center justify-between px-6 h-20 border-b border-border-line">
+                    <a href="#" class="flex items-center gap-2">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <path d="M8 24 L20 4 L24 8 L12 28 Z" fill="#396317"/>
+                            <circle cx="22" cy="6" r="2" fill="#5FA526"/>
+                        </svg>
+                        <span class="text-lg font-semibold text-brand-green-dark">Nofence</span>
+                    </a>
+                    <button @click="menuOpen = false" aria-label="Close menu" class="w-9 h-9 flex items-center justify-center rounded hover:bg-gray-50">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-1 px-4 py-4 text-base font-semibold text-ink">
+                    <a href="#" class="flex items-center justify-between px-3 py-3 rounded hover:bg-gray-50">Products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+                    <a href="#" class="flex items-center justify-between px-3 py-3 rounded hover:bg-gray-50">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+                    <a href="#" class="px-3 py-3 rounded hover:bg-gray-50">Pricing</a>
+                    <a href="#" class="flex items-center justify-between px-3 py-3 rounded hover:bg-gray-50">Resources <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+                    <a href="#" class="px-3 py-3 rounded hover:bg-gray-50">About</a>
+                </nav>
+            </aside>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="max-w-[1280px] mx-auto px-8 pt-6">
+        <nav class="flex items-center gap-2 text-sm text-muted">
+            <a href="#" class="flex items-center justify-center w-7 h-7 rounded hover:bg-gray-50">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </a>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-border-soft"><path d="m9 18 6-6-6-6"/></svg>
+            <a href="#" class="px-2 py-1 rounded hover:bg-gray-50">Build your setup</a>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-border-soft"><path d="m9 18 6-6-6-6"/></svg>
+            <span class="px-2 py-1 rounded bg-gray-50 font-medium text-ink">Select country</span>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="max-w-[1280px] mx-auto px-8 pt-16">
+        <div class="max-w-[726px] mx-auto text-center">
+            <h1 class="text-5xl font-medium text-brand-green leading-tight">Let's get started!</h1>
+            <div class="mt-6 space-y-5 text-xl text-muted leading-relaxed">
+                <p>Nofence can be customized to meet your operation's specific needs.</p>
+                <p>We'll ask you a few questions about your operation, land, and livestock to find the best set-up for your herd. Please enter your email address so that we can follow up with additional information if needed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login prompt -->
+    <section class="max-w-[945px] mx-auto px-8 pt-16">
+        <div class="text-center">
+            <h2 class="text-2xl font-medium text-brand-green">Already have an account?</h2>
+            <p class="mt-3 text-xl text-muted">Log in and buy collars directly from our webstore.</p>
+            <button class="mt-6 px-4 py-2.5 text-base font-semibold text-white bg-accent-green rounded-md hover:bg-accent-green-dark">Log in</button>
+        </div>
+
+        <hr class="mt-14 border-border-line">
+    </section>
+
+    <!-- Animal selector -->
+    <section class="max-w-[945px] mx-auto px-8 pt-14" x-data="{ selected: 'both' }">
+        <h2 class="text-2xl font-medium text-brand-green text-center">What animals do you manage?</h2>
+        <div class="mt-9 max-w-[702px] mx-auto grid grid-cols-3 gap-6">
+            <!-- Cattle -->
+            <button type="button"
+                    @click="selected = 'cattle'"
+                    :class="selected === 'cattle' ? 'border-accent-green-dark' : 'border-border-soft hover:border-gray-400'"
+                    class="relative rounded p-0 border text-left transition-colors overflow-hidden bg-cover bg-center aspect-square"
+                    style="background-image: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%), url('./images/cattle-card.png');">
+                <span class="absolute bottom-4 left-4 text-base font-semibold text-white" style="text-shadow:0 1px 4px rgba(0,0,0,.4)">Cattle</span>
+                <span class="absolute top-4 right-4 w-3.5 h-3.5 rounded-full border flex items-center justify-center"
+                      :class="selected === 'cattle' ? 'bg-white border-white' : 'bg-transparent border-white'">
+                    <span x-show="selected === 'cattle'" class="w-1.5 h-1.5 rounded-full bg-accent-green-dark"></span>
+                </span>
+            </button>
+            <!-- Sheep & goat -->
+            <button type="button"
+                    @click="selected = 'sheep'"
+                    :class="selected === 'sheep' ? 'border-accent-green-dark' : 'border-border-soft hover:border-gray-400'"
+                    class="relative rounded p-0 border text-left transition-colors overflow-hidden bg-cover bg-center aspect-square"
+                    style="background-image: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%), url('./images/sheep-card.jpg');">
+                <span class="absolute bottom-4 left-4 text-base font-semibold text-white" style="text-shadow:0 1px 4px rgba(0,0,0,.4)">Sheep &amp; Goat</span>
+                <span class="absolute top-4 right-4 w-3.5 h-3.5 rounded-full border flex items-center justify-center"
+                      :class="selected === 'sheep' ? 'bg-white border-white' : 'bg-transparent border-white'">
+                    <span x-show="selected === 'sheep'" class="w-1.5 h-1.5 rounded-full bg-accent-green-dark"></span>
+                </span>
+            </button>
+            <!-- Both -->
+            <button type="button"
+                    @click="selected = 'both'"
+                    :class="selected === 'both' ? 'border-accent-green-dark' : 'border-border-soft hover:border-gray-400'"
+                    class="relative rounded p-0 border text-left transition-colors overflow-hidden bg-cover bg-center aspect-square"
+                    style="background-image: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%), url('./images/both-card.jpg');">
+                <span class="absolute bottom-4 left-4 text-base font-semibold text-white" style="text-shadow:0 1px 4px rgba(0,0,0,.4)">Both</span>
+                <span class="absolute top-4 right-4 w-3.5 h-3.5 rounded-full border flex items-center justify-center"
+                      :class="selected === 'both' ? 'bg-white border-white' : 'bg-transparent border-white'">
+                    <span x-show="selected === 'both'" class="w-1.5 h-1.5 rounded-full bg-accent-green-dark"></span>
+                </span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Form -->
+    <section class="max-w-[480px] mx-auto px-8 pt-14 pb-24" x-data="{
+        country: 'US',
+        region: '',
+        regionLabels: {
+            US: 'State',
+            NO: 'Municipal',
+            SE: 'County',
+            GB: 'County',
+            IE: 'County',
+            ES: 'Province'
+        },
+        regionOptions: {
+            US: [
+                { code: 'AL', name: 'Alabama' },
+                { code: 'AK', name: 'Alaska' },
+                { code: 'AZ', name: 'Arizona' },
+                { code: 'AR', name: 'Arkansas' },
+                { code: 'CA', name: 'California' },
+                { code: 'CO', name: 'Colorado' },
+                { code: 'CT', name: 'Connecticut' },
+                { code: 'DE', name: 'Delaware' },
+                { code: 'FL', name: 'Florida' },
+                { code: 'GA', name: 'Georgia' },
+                { code: 'HI', name: 'Hawaii' },
+                { code: 'ID', name: 'Idaho' },
+                { code: 'IL', name: 'Illinois' },
+                { code: 'IN', name: 'Indiana' },
+                { code: 'IA', name: 'Iowa' },
+                { code: 'KS', name: 'Kansas' },
+                { code: 'KY', name: 'Kentucky' },
+                { code: 'LA', name: 'Louisiana' },
+                { code: 'ME', name: 'Maine' },
+                { code: 'MD', name: 'Maryland' },
+                { code: 'MA', name: 'Massachusetts' },
+                { code: 'MI', name: 'Michigan' },
+                { code: 'MN', name: 'Minnesota' },
+                { code: 'MS', name: 'Mississippi' },
+                { code: 'MO', name: 'Missouri' },
+                { code: 'MT', name: 'Montana' },
+                { code: 'NE', name: 'Nebraska' },
+                { code: 'NV', name: 'Nevada' },
+                { code: 'NH', name: 'New Hampshire' },
+                { code: 'NJ', name: 'New Jersey' },
+                { code: 'NM', name: 'New Mexico' },
+                { code: 'NY', name: 'New York' },
+                { code: 'NC', name: 'North Carolina' },
+                { code: 'ND', name: 'North Dakota' },
+                { code: 'OH', name: 'Ohio' },
+                { code: 'OK', name: 'Oklahoma' },
+                { code: 'OR', name: 'Oregon' },
+                { code: 'PA', name: 'Pennsylvania' },
+                { code: 'RI', name: 'Rhode Island' },
+                { code: 'SC', name: 'South Carolina' },
+                { code: 'SD', name: 'South Dakota' },
+                { code: 'TN', name: 'Tennessee' },
+                { code: 'TX', name: 'Texas' },
+                { code: 'UT', name: 'Utah' },
+                { code: 'VT', name: 'Vermont' },
+                { code: 'VA', name: 'Virginia' },
+                { code: 'WA', name: 'Washington' },
+                { code: 'WV', name: 'West Virginia' },
+                { code: 'WI', name: 'Wisconsin' },
+                { code: 'WY', name: 'Wyoming' }
+            ],
+            NO: [
+                { code: 'OSLO', name: 'Oslo' },
+                { code: 'BERGEN', name: 'Bergen' },
+                { code: 'TRONDHEIM', name: 'Trondheim' },
+                { code: 'STAVANGER', name: 'Stavanger' },
+                { code: 'TROMSO', name: 'Tromsø' },
+                { code: 'KRISTIANSAND', name: 'Kristiansand' },
+                { code: 'DRAMMEN', name: 'Drammen' },
+                { code: 'BAERUM', name: 'Bærum' },
+                { code: 'ASKER', name: 'Asker' },
+                { code: 'LILLEHAMMER', name: 'Lillehammer' },
+                { code: 'BODO', name: 'Bodø' },
+                { code: 'ALESUND', name: 'Ålesund' }
+            ],
+            SE: [
+                { code: 'STOCKHOLM', name: 'Stockholm' },
+                { code: 'VASTRA_GOTALAND', name: 'Västra Götaland' },
+                { code: 'SKANE', name: 'Skåne' },
+                { code: 'UPPSALA', name: 'Uppsala' },
+                { code: 'JONKOPING', name: 'Jönköping' }
+            ],
+            GB: [
+                { code: 'YORKSHIRE', name: 'Yorkshire' },
+                { code: 'DEVON', name: 'Devon' },
+                { code: 'CORNWALL', name: 'Cornwall' },
+                { code: 'CUMBRIA', name: 'Cumbria' },
+                { code: 'LANCASHIRE', name: 'Lancashire' }
+            ],
+            IE: [
+                { code: 'DUBLIN', name: 'Dublin' },
+                { code: 'CORK', name: 'Cork' },
+                { code: 'GALWAY', name: 'Galway' },
+                { code: 'KERRY', name: 'Kerry' },
+                { code: 'MAYO', name: 'Mayo' }
+            ],
+            ES: [
+                { code: 'MADRID', name: 'Madrid' },
+                { code: 'BARCELONA', name: 'Barcelona' },
+                { code: 'VALENCIA', name: 'Valencia' },
+                { code: 'SEVILLA', name: 'Sevilla' },
+                { code: 'ASTURIAS', name: 'Asturias' }
+            ]
+        },
+        get regionLabel() { return this.regionLabels[this.country] || 'Region'; },
+        get regions() { return this.regionOptions[this.country] || []; }
+    }" x-init="$watch('country', () => region = '')">
+        <form class="flex flex-col gap-6" @submit.prevent="window.location.href='./purchase.html'">
+            <!-- Email -->
+            <div class="flex flex-col gap-1.5">
+                <label for="email" class="text-sm font-medium text-gray-700">Email <span class="text-accent-green-dark">*</span></label>
+                <input id="email" type="email" placeholder="you@company.com"
+                       class="w-full px-3.5 py-2.5 border border-border-soft rounded-md text-base text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent-green/40 focus:border-accent-green">
+            </div>
+            <!-- Country -->
+            <div class="flex flex-col gap-1.5">
+                <label for="country" class="text-sm font-medium text-gray-700">Country <span class="text-accent-green-dark">*</span></label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-muted"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </span>
+                    <select id="country" x-model="country"
+                            class="w-full pl-10 pr-9 py-2.5 border border-border-soft rounded-md text-base text-ink bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-accent-green/40 focus:border-accent-green">
+                        <option value="US">United States</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="IE">Ireland</option>
+                        <option value="ES">Spain</option>
+                        <option value="SE">Sweden</option>
+                        <option value="NO">Norway</option>
+                    </select>
+                    <svg class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+            </div>
+            <!-- Region (State / Municipal / County / Province) -->
+            <div class="flex flex-col gap-1.5">
+                <label for="region" class="text-sm font-medium text-gray-700">
+                    <span x-text="regionLabel"></span>
+                    <span class="text-accent-green-dark">*</span>
+                </label>
+                <div class="relative">
+                    <select id="region" x-model="region"
+                            class="w-full px-3.5 pr-9 py-2.5 border border-border-soft rounded-md text-base bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-accent-green/40 focus:border-accent-green"
+                            :class="region === '' ? 'text-muted' : 'text-ink'">
+                        <option value="" disabled x-text="regionLabel"></option>
+                        <template x-for="r in regions" :key="r.code">
+                            <option :value="r.code" x-text="r.name"></option>
+                        </template>
+                    </select>
+                    <svg class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+            </div>
+            <!-- Consent text -->
+            <p class="text-base text-muted leading-relaxed">By continuing, you agree to store your information in our database and allow Nofence to contact you about your inquiry</p>
+            <!-- Checkboxes -->
+            <div class="flex flex-col gap-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" class="mt-0.5 w-5 h-5 shrink-0 rounded border-border-soft accent-accent-green focus:ring-accent-green/40">
+                    <span class="text-xs text-gray-700">I consent to receive email marketing communication from Nofence</span>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" class="mt-0.5 w-5 h-5 shrink-0 rounded border-border-soft accent-accent-green focus:ring-accent-green/40">
+                    <span class="text-xs text-gray-700">I consent to receiving communication through SMS, Whatsapp and other text messages from Nofence</span>
+                </label>
+            </div>
+            <!-- Next -->
+            <button type="submit" class="mt-2 w-full py-3 text-base font-semibold text-white bg-accent-green rounded-md hover:bg-accent-green-dark transition-colors">Next</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-footer-dark text-white">
+        <div class="max-w-[1280px] mx-auto px-8 pt-16 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <!-- Logo + tagline -->
+                <div class="md:col-span-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <path d="M8 24 L20 4 L24 8 L12 28 Z" fill="#75A432"/>
+                            <circle cx="22" cy="6" r="2" fill="#5FA526"/>
+                        </svg>
+                        <span class="text-lg font-semibold text-white">Nofence</span>
+                    </a>
+                    <p class="mt-8 text-base text-muted-2 max-w-xs">Design amazing digital experiences that create more happy in the world.</p>
+                </div>
+
+                <!-- Product -->
+                <div class="md:col-span-2">
+                    <h3 class="text-sm font-semibold text-muted-2">Product</h3>
+                    <ul class="mt-4 space-y-3 text-base font-semibold">
+                        <li><a href="#" class="hover:text-accent-green">Overview</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Features</a></li>
+                        <li><a href="#" class="flex items-center gap-2 hover:text-accent-green">Solutions <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-accent-green text-white">New</span></a></li>
+                        <li><a href="#" class="hover:text-accent-green">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Pricing</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Releases</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div class="md:col-span-2">
+                    <h3 class="text-sm font-semibold text-muted-2">Resources</h3>
+                    <ul class="mt-4 space-y-3 text-base font-semibold">
+                        <li><a href="#" class="hover:text-accent-green">Blog</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Newsletter</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Events</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Help centre</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-accent-green">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="md:col-span-4">
+                    <h3 class="text-sm font-semibold text-white">Start growing with Nofence</h3>
+                    <form class="mt-4 flex gap-3" @submit.prevent>
+                        <input type="email" placeholder="Enter your email"
+                               class="flex-1 px-3.5 py-2.5 bg-white text-ink rounded-md placeholder:text-muted text-sm focus:outline-none focus:ring-2 focus:ring-accent-green/40">
+                        <button type="submit" class="px-4 py-2.5 text-sm font-semibold text-white bg-accent-green rounded-md hover:bg-accent-green-dark whitespace-nowrap">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-muted-2">
+                <p>© 2026 Nofence. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Terms</a>
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
