@@ -390,7 +390,7 @@
 
   /* ─── SUCCESS ─────────────────────────────────────────────── */
   #screen-success { background: var(--white); min-height: calc(100vh - 80px); }
-  .success-page { max-width: 768px; margin: 0 auto; padding: 96px 32px 96px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .success-page { max-width: 1280px; margin: 0 auto; padding: 64px 32px 96px; display:flex; flex-direction:column; align-items:stretch; text-align:left; }
   /* Check circle */
   .success-check-wrap { width:94px; height:94px; background:#4C841E; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; animation: popIn .5s cubic-bezier(0.175,0.885,0.32,1.275); }
   .success-check-wrap svg { width:44px; height:44px; }
@@ -398,12 +398,16 @@
   .success-check-wrap svg { color: #fff; }
   /* Header text */
   .success-thankyou { display:none; }
-  .success-heading { font-size:clamp(36px, 5vw, 60px); font-weight:600; font-family:'Inter',sans-serif; color:#181D27; letter-spacing:-0.03em; margin-bottom:24px; line-height:1.1; }
-  .success-hero-sub { font-size:20px; color:#414651; margin-bottom:16px; line-height:1.5; max-width:560px; }
-  .success-order-badge { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--neutral-500); margin-top:4px; }
+  .success-heading { font-size:clamp(28px, 4vw, 40px); font-weight:600; font-family:'Host Grotesk','Inter',sans-serif; color:#181D27; letter-spacing:-0.02em; margin-bottom:12px; line-height:1.15; }
+  .success-hero-sub { font-size:16px; color:#535862; margin-bottom:0; line-height:1.5; max-width:720px; }
+  .success-order-badge { display:none; }
+  .success-check-wrap { display:none; }
   /* Next steps link rows */
-  .next-steps { width:100%; max-width:560px; margin:48px auto 0; text-align:left; border-top:1px solid #E9EAEB; }
-  .next-step { display:flex; align-items:flex-start; gap:20px; padding:21px 4px; border-bottom:1px solid #E9EAEB; }
+  .next-steps { width:100%; max-width:none; margin:48px 0 0; text-align:left; display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; border-top:none; }
+  .next-step { display:flex; flex-direction:column; gap:0; padding:32px; background:var(--neutral-50); border:1px solid var(--neutral-200); border-radius:12px; }
+  @media (max-width: 900px) {
+    .next-steps { grid-template-columns: 1fr; }
+  }
   .next-step-link { text-decoration:none; cursor:pointer; transition:background .15s; border-radius:var(--radius-sm); }
   .next-step-link:hover { background:var(--neutral-50); }
   .next-step-link .next-step-title { color:var(--neutral-900); }
@@ -415,7 +419,11 @@
   .next-step-desc { font-size:16px; color:#414651; line-height:1.5; }
   .next-step-arrow { color:var(--neutral-400); flex-shrink:0; }
   /* Numbered step badge (success screen) — matches Figma "Featured icon" style */
-  .next-step-num { width:48px; height:48px; border-radius:12px; background:#FFFFFF; border:1px solid #D5D7DA; color:#4C841E; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 1px 2px rgba(10,13,18,.05); }
+  .next-step-num { display:none; }
+  .next-step .next-step-label { display:none; }
+  .next-step .next-step-title { font-size:28px; font-weight:600; color:#181D27; margin-bottom:4px; line-height:1.2; font-family:'Host Grotesk','Inter',sans-serif; }
+  .next-step .next-step-subtitle { font-size:15px; color:#535862; margin-bottom:24px; }
+  .next-step .next-step-desc { font-size:15px; color:#535862; line-height:1.5; margin-top:auto; padding-top:16px; }
   .next-step-qr { display:inline-block; padding:10px; background:#fff; border:1px solid var(--neutral-200); border-radius:var(--radius-md); margin-top:12px; }
   .next-step-qr img { display:block; width:140px; height:140px; }
   .next-step-email { display:inline-flex; align-items:center; gap:10px; margin-top:10px; padding:8px 14px; background:var(--neutral-50); border:1px solid var(--neutral-200); border-radius:var(--radius-md); font-size:14px; font-weight:600; color:var(--neutral-900); font-family:'Inter',monospace; }
@@ -2831,55 +2839,42 @@
 <div id="screen-success" class="screen">
   <div class="success-page">
 
-    <!-- Check + heading -->
-    <div class="success-check-wrap">
-      <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M7 17.5L13.5 24L27 10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-    <h1 class="success-heading">Thanks, you're all set!</h1>
-    <p class="success-hero-sub">Your order is confirmed. Follow the steps below to set up your Nofence account and get your collars connected.</p>
-    <div class="success-order-badge">Order #NF-2024-38471 · Confirmation sent to your email</div>
+    <!-- Heading -->
+    <h1 class="success-heading">Order complete, login to complete verification.</h1>
+    <p class="success-hero-sub">You will receive an email confirming your purchase with a receipt attached.</p>
 
     <!-- Next steps — 3 actionable steps -->
     <div class="next-steps">
       <!-- Step 1: QR to download app -->
       <div class="next-step">
-        <div class="next-step-num">1</div>
-        <div class="next-step-body">
-          <div class="next-step-label">Step 1</div>
-          <div class="next-step-title">Download the Nofence app</div>
-          <div class="next-step-desc">Open your phone camera and scan the QR code below.</div>
-          <div class="next-step-qr">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=0&data=https://nofence.app.link/download" alt="QR code to download the Nofence app">
-          </div>
+        <div class="next-step-title">Step 1</div>
+        <div class="next-step-subtitle">Scan and download</div>
+        <div class="next-step-qr">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=0&data=https://nofence.app.link/download" alt="QR code to download the Nofence app">
         </div>
+        <div class="next-step-desc">Scan and download</div>
       </div>
       <!-- Step 2: Sign in with email -->
       <div class="next-step">
-        <div class="next-step-num">2</div>
-        <div class="next-step-body">
-          <div class="next-step-label">Step 2</div>
-          <div class="next-step-title">Sign in with your email</div>
-          <div class="next-step-desc">Use the email you provided at checkout to log in to the app.</div>
-          <div class="next-step-email">
-            <span id="success-email">your.email@example.com</span>
-            <button class="next-step-email-copy" onclick="copySuccessEmail(this)">Copy</button>
-          </div>
+        <div class="next-step-title">Step 2</div>
+        <div class="next-step-subtitle">Login to the app with</div>
+        <div class="next-step-email">
+          <span id="success-email">your.email@example.com</span>
+          <button class="next-step-email-copy" onclick="copySuccessEmail(this)">Copy</button>
         </div>
+        <div class="next-step-desc">Login to the app with your email.</div>
       </div>
       <!-- Step 3: Enter 4-digit code -->
       <div class="next-step">
-        <div class="next-step-num">3</div>
-        <div class="next-step-body">
-          <div class="next-step-label">Step 3</div>
-          <div class="next-step-title">Enter your 4-digit verification code</div>
-          <div class="next-step-desc">We'll email you a one-time code to confirm your account.</div>
-          <div class="next-step-otp">
-            <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)" autocomplete="one-time-code">
-            <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)">
-            <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)">
-            <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)">
-          </div>
+        <div class="next-step-title">Step 3</div>
+        <div class="next-step-subtitle">Verification code</div>
+        <div class="next-step-otp">
+          <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)" autocomplete="one-time-code">
+          <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)">
+          <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)">
+          <input type="text" maxlength="1" inputmode="numeric" oninput="otpAdvance(this,event)" onkeydown="otpBackspace(this,event)">
         </div>
+        <div class="next-step-desc">Your first time login will trigger a verification email with a 4 digit code. Use the code to complete verification.</div>
       </div>
     </div>
 
